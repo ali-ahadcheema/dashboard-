@@ -3,6 +3,7 @@ import { BarChart,Bar,XAxis,YAxis,Tooltip,CartesianGrid,ResponsiveContainer } fr
 
 export default function Cart(){
   const [cart,setcart]=useState([]);
+  const [loading,setloading]=useState(true);
 
 useEffect(() => {
   const chart = async () => {
@@ -10,12 +11,20 @@ useEffect(() => {
       const rep = await fetch('https://dummyjson.com/carts');
       const data = await rep.json();
       setcart(data.carts);
+      setloading(false);
     } catch (err) {
       console.log("Error:", err); 
     }
   };
   chart(); 
 }, []);
+if (loading) {
+  return (
+    <div className="flex justify-center items-center py-40">
+      <div className="w-10 h-10 border-4 border-gray-300 border-t-emerald-900 rounded-full animate-spin"></div>
+    </div>
+  );
+}
   const cartdata=cart.map(item=>{
     return {
       name: `User ${item.userId}`,
